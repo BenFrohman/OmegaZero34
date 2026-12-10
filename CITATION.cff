@@ -31,6 +31,12 @@ identifiers:
   - type: doi
     value: "10.5281/zenodo.22153741"
     description: "Zenodo concept DOI"
+  - type: doi
+    value: 10.5281/zenodo.23867603
+    description: 'Zenodo concept DOI (all versions): The unique monodromy-invariant alternating form of type (1,6) on a (3,4,∞) lattice representation, and the restriction of a functorial symplectic structure'
+  - type: doi
+    value: 10.5281/zenodo.23942460
+    description: 'Zenodo concept DOI (all versions): The Bridge Implication for the (3,4,∞) Lattice Form: Restriction Lemma for Ω0'
 license: "Apache-2.0"
 keywords:
   - "symplectic lattice"

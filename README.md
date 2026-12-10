@@ -3,6 +3,17 @@
 [![lean.yml](https://github.com/BenFrohman/OmegaZero34/actions/workflows/lean.yml/badge.svg?branch=master)](https://github.com/BenFrohman/OmegaZero34/actions/workflows/lean.yml)
 # The unique monodromy-invariant alternating form of type (1,6)
 
+## Current official CI kernel certificate
+
+[certificates/kernel-certificate-run47097099208-e7b632c5/](certificates/kernel-certificate-run47097099208-e7b632c5/) holds the unmodified CI artifact from [run 47097099208](https://github.com/BenFrohman/OmegaZero34/actions/runs/47097099208) on commit `e7b632c5` (master), whose Lean sources match this branch. Quoted from its files:
+- `lean-toolchain: leanprover/lean4:v4.30.0-rc1`
+- `Build completed successfully (3297 jobs).`
+- `RESULT: 0 hits`
+- `AUDIT PASS: 160 theorems in 11 modules depend only on propext, Classical.choice, Quot.sound (or on no axioms)`
+- `RESULT: 12 of 12 modules replayed through the kernel, 0 failures`
+
+The earlier certificate files in `certificates/` (run 37188807102, run 37195695316, run 43954562021) are kept unchanged as history.
+
 ## Kernel certificate
 
 [certificates/kernel/CERTIFICATE.md](certificates/kernel/CERTIFICATE.md): commit `4395dbd`, `leanprover/lean4:v4.30.0-rc1`. `lake build` passes; the sorry/axiom scan finds 0 hits; **160 theorems depend only on `propext`, `Classical.choice`, `Quot.sound`**; 12 of 12 modules replayed through the kernel, 0 failures ([CI run](https://github.com/BenFrohman/OmegaZero34/actions/runs/43937949238)).
