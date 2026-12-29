@@ -97,9 +97,13 @@ jobs:
                   continue
               files[".".join(rel.with_suffix("").parts)] = rel
           for m in sorted(files):
+              # A library can share the root module's name while its globs build only submodules,
+              # so check that the module's .olean exists before trusting a successful lake build.
+              olean = files[m].with_suffix(".olean")
               if subprocess.run(["lake", "build", m], stdout=subprocess.DEVNULL, stderr=subprocess.DEVNULL).returncode == 0:
-                  print(f"built with lake: {m}")
-                  continue
+                  if any((pathlib.Path(d) / olean).is_file() for d in (".lake/build/lib/lean", ".lake/build/lib", "build/lib")):
+                      print(f"built with lake: {m}")
+                      continue
               rel = files[m]
               libdir = next((d for d in (".lake/build/lib/lean", ".lake/build/lib", "build/lib") if pathlib.Path(d).is_dir()), ".lake/build/lib/lean")
               out = pathlib.Path(libdir) / rel.with_suffix(".olean")
